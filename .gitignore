@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# 视频与大文件
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi
+
+# 运行产物
+projects/
+pending-publish/
+regression-out/
+out/
+studio/
+
+# 系统文件
+.DS_Store
+Thumbs.db

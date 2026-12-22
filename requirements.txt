@@ -1,0 +1,10 @@
+# 第三方 Python 依赖（按 tools/*.py 的 import 语句核实）
+# precheck_project.py：仅标准库（argparse, json, os, re, sys, datetime）
+# run_regression.py：仅标准库（argparse, hashlib, json, os, subprocess, sys, datetime）
+# studio_qa.py：标准库 + numpy + Pillow
+numpy>=1.24
+Pillow>=9.0
+
+# 系统依赖（非 Python 包，需另行安装并保证在 PATH 中）：
+#   ffmpeg、ffprobe —— studio_qa.py 用于解码视频、探测规格和静音检测；
+#   run_regression.py 调用 studio_qa.py，同样需要。

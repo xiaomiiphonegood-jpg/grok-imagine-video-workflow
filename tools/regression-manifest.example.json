@@ -1,0 +1,47 @@
+{
+  "_comment": "回归清单示例。路径相对工作室根目录（默认仓库根目录，可用 STUDIO_ROOT 或 --studio-root 覆盖）。按自己的正负样本修改后另存为 regression-manifest.json 使用。",
+  "samples": [
+    {
+      "name": "demo-negative-001",
+      "video": "projects/demo-project-001/out/final.mp4",
+      "planned_cuts": "",
+      "expected": "FAIL",
+      "description": "负样本示例：应被自动自检判为 FAIL 的成片"
+    },
+    {
+      "name": "demo-positive-001",
+      "video": "projects/demo-project-002/out/final.mp4",
+      "planned_cuts": "180",
+      "expected": "PASS",
+      "description": "正样本示例：审片通过的成片，计划切在 f180→f181"
+    },
+    {
+      "name": "demo-positive-30s-001",
+      "video": "projects/demo-project-003/out/final.mp4",
+      "planned_cuts": "225,588",
+      "expected": "PASS",
+      "description": "正样本示例：30 秒三镜成片，含环境底噪，用纯人声干轨检测",
+      "target_duration": 30,
+      "dry_audio": "projects/demo-project-003/audio/dialogue_dry.wav"
+    }
+  ],
+  "prechecks": [
+    {
+      "project": "demo-project-002",
+      "expected": "PASS"
+    },
+    {
+      "project": "demo-project-001",
+      "expected": "FAIL"
+    }
+  ],
+  "guard_dirs": [
+    "projects/demo-project-001",
+    "projects/demo-project-002",
+    "projects/demo-project-003"
+  ],
+  "guard_files": [
+    "docs/STATES.md",
+    "docs/reusable-checklist.md"
+  ]
+}
