@@ -35,8 +35,9 @@
 
 ### 阶段 4：验收、归档待发布与复盘迭代（导演 + 项目负责人）
 1. 导演核验 `PASSED` 与 `out/final.mp4` MD5 一致，将新留档问题沉淀入 `docs/reusable-checklist.md`，并交 **项目负责人** 做进待发布前最终验收（不得提前写 `PENDING_PUBLISH`）。
-2. 验收通过后：导演在项目目录创建 `PENDING_PUBLISH`，登记 `./studio/pending-publish/index.md`（只记路径与状态，不复制成片），并把本轮复盘写入迭代记录。
-3. 流程终点即为 `PENDING_PUBLISH`：**严禁对外发布、不新建渠道、不花钱**。
+2. **成片持久归档**：审片通过（`PASSED`）并验收通过的成片，应从 `out/final.mp4` 同步复制归档到项目目录下的持久目录 `deliverables/final.mp4`，并核对两者 MD5 一致。`out/`、`build/`、`dist/` 等构建目录在容器或环境更新时常常会被清理，成片只留在这些目录里可能丢失。
+3. 验收通过后：导演在项目目录创建 `PENDING_PUBLISH`，登记 `./studio/pending-publish/index.md`（只记路径与状态，不复制成片），并把本轮复盘写入迭代记录。
+4. 流程终点即为 `PENDING_PUBLISH`：**严禁对外发布、不新建渠道、不花钱**。
 
 ## 二、熔断、回归与资源红线
 - **自检重试熔断**：单轮返工最多 2–3 次自检；连续未过立即停止，把根因与可行方案上报项目负责人研判，严禁无限重试。

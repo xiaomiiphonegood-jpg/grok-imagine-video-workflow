@@ -1,5 +1,7 @@
 # Grok Imagine 视频工作流
 
+[![CI](https://github.com/xiaomiiphonegood-jpg/grok-imagine-video-workflow/actions/workflows/ci.yml/badge.svg)](https://github.com/xiaomiiphonegood-jpg/grok-imagine-video-workflow/actions/workflows/ci.yml)
+
 一套用 Grok Imagine 制作连续叙事短片的工作流：导演写剧本和分镜，动画生成并拼接片段，审片按统一标准打分，配合开拍前预检和交审前自动自检两道硬门。仓库包含 6 个 Skill、流程文档、方法论总纲、预检模板和质检脚本。
 
 ## 项目定位
@@ -34,6 +36,10 @@ flowchart LR
 ├── LICENSE
 ├── requirements.txt
 ├── .gitignore
+├── .github/
+│   └── workflows/ci.yml
+├── examples/
+│   └── demo-project/        # 开拍前预检最小示例（纯文本）
 ├── skills/
 │   ├── house-style/SKILL.md
 │   ├── direct-film/SKILL.md
@@ -115,6 +121,18 @@ python3 tools/run_regression.py --manifest tools/regression-manifest.example.jso
 4. 人确认剧本和分镜后，按 build-film 生成片段，按 render-film 拼接。
 5. 运行交审前自检并复核拼图，通过后按 critique-pass 审片。
 6. 审片通过的成片由导演归档到待发布；是否对外发布由人决定。
+
+不用自己建项目，也可以先用示例项目试跑开拍前预检：
+
+```bash
+python3 -B tools/precheck_project.py --project-dir examples/demo-project
+```
+
+预期输出 `PASS  examples/demo-project  (FAIL 0, WARN 0)`，退出码 0。示例内容见 [examples/demo-project/README.md](examples/demo-project/README.md)。
+
+## 成片持久归档
+
+**成片持久归档**：审片通过（`PASSED`）并验收通过的成片，应从 `out/final.mp4` 同步复制归档到项目目录下的持久目录 `deliverables/final.mp4`，并核对两者 MD5 一致。`out/`、`build/`、`dist/` 等构建目录在容器或环境更新时常常会被清理，成片只留在这些目录里可能丢失。
 
 ## 许可证
 
