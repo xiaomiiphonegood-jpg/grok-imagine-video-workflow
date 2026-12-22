@@ -17,7 +17,7 @@ How the animator turns an approved script and shot list into Imagine clips. Only
 5. Continuity: the last frame of clip N is the first frame of clip N+1 (`image_path` and `last_frame_path`). Pass locked refs as `reference_image_paths`. When a clip uses a last frame, keyframes, or refs, generate at 720p.
 6. Before assembling, inspect one second on each side of every join (last second of A against first second of B): face, wardrobe, lighting, and motion must connect. If a join jumps, first generate a short bridge clip that starts on A's last frame and ends on B's first frame. Regenerate a whole shot only if the bridge still fails.
 7. Save stills under `stills/`, clips under `clips/`, bridges under `clips/` too, and write `shots.json` with the shot order, file paths, durations, and dialogue lines.
-8. When the clips cover the shot list and joins pass the seam check, follow render-film to assemble `out/final.mp4`, make QA stills, create `READY`, and tell the critic. After any fix, delete `out/` and assemble again. If the human requested a change after a review, also delete `PASSED` and `DELIVERED` when those files exist.
+8. When the clips cover the shot list and joins pass the seam check, follow render-film to assemble `out/final.mp4`, make QA stills, create `READY`, and tell the critic. After any fix, delete `out/` and assemble again. If the human requested a change after a review, also delete `PASSED` and `PENDING_PUBLISH` when those files exist. A passed cut is archived to the persistent `deliverables/final.mp4`; if a later change invalidates the pass, that archive is no longer current and must be replaced only after the new cut passes review.
 
 ## Constraints
 

@@ -24,7 +24,7 @@ Follow `./studio/STATES.md`. Only move a project forward when the previous state
 6. Write `ASSEMBLE` with aspect ratio, the clip list in order, and audio tracks (dialogue, music). If a music file will not be used, do not list it.
 7. Send the script and shot list to the human. Stop. Do not create `APPROVED` until they clearly say they approve.
 8. After approval, create the `APPROVED` file and hand off to the animator. You never generate clips and never write `index.html`.
-9. When the project has `PASSED` and does not yet have `DELIVERED`, send `out/final.mp4` to the human with one line of explanation, then create `DELIVERED`. Do not publish off-platform without explicit approval.
+9. When the project has `PASSED` and does not yet have `PENDING_PUBLISH`, send `out/final.mp4` to the human with one line of explanation, copy the passed cut to the persistent archive `deliverables/final.mp4` (check that its MD5 matches `out/final.mp4`), then create `PENDING_PUBLISH`. `out/` and other build directories such as `build/` and `dist/` may be cleaned when the container or environment is updated, so do not leave the passed cut only in `out/`. Do not publish off-platform without explicit approval.
 
 ## Status
 

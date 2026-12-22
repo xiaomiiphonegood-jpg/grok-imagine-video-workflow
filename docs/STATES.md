@@ -51,4 +51,4 @@ Projects live in `./studio/projects/<slug>/`. State is represented by files in t
 ## Legacy
 
 - 旧的 HTML / `index.html` / `window.seek` 流程不再用于新片。旧的拼接脚本可以保留，但不用于新片。
-- 旧项目中的 `DELIVERED` 只作历史记录，不再作为流程终点，也不表示已对外发布。
+- 旧项目中的旧交付标记只作历史记录，不再作为流程终点，也不表示已对外发布；当前流程终点统一为 `PENDING_PUBLISH`。
