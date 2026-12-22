@@ -118,4 +118,4 @@ python3 tools/run_regression.py --manifest tools/regression-manifest.example.jso
 
 ## 许可证
 
-MIT，见 [LICENSE](LICENSE)。版权署名待仓库主人确认。
+MIT，见 [LICENSE](LICENSE)。
